@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Rubik's Cube · 网页魔方</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">RUBIK<span>·</span>WEB</div>
+        <div class="stats">
+          <div class="stat"><span class="label">用时</span><span id="timer" class="value">00:00.0</span></div>
+          <div class="stat"><span class="label">步数</span><span id="moves" class="value">0</span></div>
+        </div>
+      </header>
+
+      <main id="canvas-wrap"></main>
+
+      <aside class="hint" id="hint" hidden>
+        <div class="hint-title">求解提示</div>
+        <div id="hint-seq" class="hint-seq"></div>
+        <div class="hint-actions">
+          <button id="btn-auto-solve" class="primary small">自动还原</button>
+          <button id="hint-close" class="ghost">关闭</button>
+        </div>
+      </aside>
+
+      <aside class="practice" id="practice" hidden>
+        <div class="practice-head">
+          <span class="practice-title">CFOP 练习</span>
+          <select id="practice-set" class="select-mini">
+            <option value="OLL">OLL</option>
+            <option value="PLL">PLL</option>
+          </select>
+        </div>
+        <div class="practice-case">
+          <div class="case-name" id="case-name">—</div>
+          <div class="case-alg" id="case-alg">—</div>
+        </div>
+        <div class="practice-row">
+          <label class="practice-label">演示速度</label>
+          <select id="anim-speed" class="select-mini">
+            <option value="800">极慢</option>
+            <option value="500" selected>慢</option>
+            <option value="300">中</option>
+            <option value="180">快</option>
+            <option value="90">极快</option>
+          </select>
+        </div>
+        <div class="practice-status" id="practice-status">点「下一题」开始练习</div>
+        <div class="practice-actions">
+          <button id="btn-practice-next" class="primary small">下一题</button>
+          <button id="btn-practice-browse" class="small">浏览题库</button>
+          <button id="btn-practice-show" class="small">显示公式</button>
+          <button id="btn-practice-demo" class="small">自动演示</button>
+          <button id="btn-practice-close" class="ghost small">关闭</button>
+        </div>
+        <div class="case-browser" id="case-browser" hidden></div>
+      </aside>
+
+      <footer class="toolbar">
+        <button id="btn-scramble" class="primary">打乱</button>
+        <button id="btn-reset">复原</button>
+        <button id="btn-undo">撤销</button>
+        <button id="btn-redo">重做</button>
+        <button id="btn-solve">求解提示</button>
+        <button id="btn-practice">CFOP 练习</button>
+        <span class="divider"></span>
+        <input
+          id="formula-input"
+          class="formula"
+          type="text"
+          placeholder="输入公式，例如  R U R' U' F2 L'"
+          spellcheck="false"
+          autocomplete="off"
+        />
+        <button id="btn-apply-formula">按公式打乱</button>
+        <span class="tip">拖拽块面：转层 ｜ 拖拽空白：转视角</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
